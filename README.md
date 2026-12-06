@@ -1,164 +1,91 @@
-# 🚚 Logistics Strategic Planning & Data Analytics
+![Logistics Strategic Planning & Data Analytics](assets/project-banner.svg)
 
-### YuvaIntern Week 1 — Data-Driven Logistics Analysis
+# Logistics Strategic Planning & Data Analytics
 
-<p align="center">
+An end-to-end logistics analytics case study completed during my YuvaIntern internship. I turned shipment records into operational KPIs, explored delay patterns, and evaluated baseline prediction and segmentation approaches.
 
-<img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python">
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit-learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-2563EB?style=flat-square&logo=python&logoColor=white)
 
-<img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas">
+## Results at a glance
 
-<img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?style=for-the-badge&logo=scikit-learn">
-
-<img src="https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge">
-
-<img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge">
-
-</p>
-
----
-
-## 📌 Project Overview
-
-This project was developed as part of the **YuvaIntern Week 1 internship task** to analyze logistics and supply-chain performance using a public logistics dataset.
-
-The project follows an end-to-end data science workflow, starting from data cleaning and KPI development and progressing toward exploratory analysis, predictive modeling, clustering, and a strategic logistics optimization framework.
-
-The main objective is to transform historical logistics data into meaningful insights that can support better operational planning and future decision-making.
-
-### Core Areas
-
-- Data Cleaning & Preprocessing
-- KPI Development
-- Exploratory Data Analysis
-- Relationship Analysis
-- Predictive Modeling
-- Machine Learning
-- Clustering
-- Logistics Optimization
-- Business Recommendations
-- Strategic Planning
-
----
-
-# 🎯 Business Problem
-
-Modern logistics operations involve multiple factors that influence delivery performance, including:
-
-- Shipping mode
-- Scheduled shipping duration
-- Actual shipping duration
-- Order quantity
-- Product value
-- Discounts
-- Customer segment
-- Market
-- Geographic region
-
-The main business question addressed by this project is:
-
-> **How can historical logistics data be analyzed to identify delivery-performance patterns, estimate shipping duration, segment logistics records, and support future route and resource optimization?**
-
----
-
-# 🎯 Project Objectives
-
-The project was developed with the following objectives:
-
-1. Understand the structure and quality of the logistics dataset.
-2. Clean and prepare the data for analysis.
-3. Develop meaningful logistics KPIs.
-4. Identify delivery-delay patterns.
-5. Compare actual and scheduled shipping performance.
-6. Analyze relationships between operational variables.
-7. Build a baseline predictive model for shipping duration.
-8. Segment logistics records using clustering.
-9. Develop a conceptual logistics optimization framework.
-10. Generate business-oriented recommendations.
-11. Create a reproducible analytical workflow using Python.
-
----
-
-# 📊 Dataset
-
-The project uses a public **DataCo Supply Chain / Logistics dataset**.
-
-The original dataset contains:
-
-| Attribute | Value |
+| Measure | Result |
 |---|---:|
-| Original records | 180,519 |
-| Variables | 53 |
-| Records used for delivery analysis | 172,765 |
-| Cancelled records excluded | 7,754 |
+| Source records | 180,519 |
+| Non-cancelled delivery records | 172,765 |
+| Late delivery rate (non-cancelled) | **57.29%** |
+| Actual vs. scheduled shipping | 3.50 vs. 2.93 days |
+| Average schedule variance | +0.57 days |
+| Baseline regression MAE / RMSE | 0.987 / 1.267 days |
 
-The dataset contains information related to:
+[View KPI output](charts/kpi_summary.csv) · [Regression metrics](charts/regression_metrics.csv)
 
-| Category | Examples |
+## Business question
+
+How can historical logistics records reveal delivery-performance issues and help prioritize operational investigations?
+
+## Visual findings
+
+| Delivery status | Shipping-mode performance |
 |---|---|
-| Shipment | Actual shipping days, scheduled shipping days |
-| Orders | Order ID, order date, order status |
-| Products | Product category, product price |
-| Customers | Customer segment |
-| Geography | Region, market, country |
-| Sales | Sales, discounts, order value |
-| Delivery | Delivery status, late-delivery risk |
-| Shipping | Shipping mode |
+| ![Delivery status distribution](charts/01_delivery_status_distribution.png) | ![Late delivery by shipping mode](charts/02_late_delivery_rate_by_shipping_mode.png) |
+| Actual vs. scheduled days | Logistics segmentation |
+| ![Shipping durations](charts/03_actual_vs_scheduled_shipping_days.png) | ![Logistics clusters](charts/09_logistics_clusters.png) |
 
-### Important Data Consideration
+## Analytical workflow
 
-The analysis is performed at the **order-item record level**.
+```mermaid
+flowchart LR
+    A[Data quality] --> B[Cleaning]
+    B --> C[KPIs and EDA]
+    C --> D[Regression]
+    C --> E[Clustering]
+    D --> F[Recommendations]
+    E --> F
+```
 
-A single `Order ID` can contain multiple order-item records. Therefore, the number of records should not automatically be interpreted as the number of unique customer orders.
+- **Preparation:** Validate types and missing values, drop unnecessary and sensitive columns, derive the delivery delay flag.
+- **Analytics:** Exclude cancelled shipments from delivery KPIs and compare performance across modes, regions and segments.
+- **Regression:** Use a preprocessing pipeline with Linear Regression to estimate actual shipping duration.
+- **Segmentation:** Compare MiniBatchKMeans configurations; five clusters achieved the highest tested silhouette score (0.2516 in the committed evaluation).
+- **Recommendations:** Investigate recurring delays and monitor service levels by shipping mode before taking operational action.
+
+## Repository guide
+
+| Location | Purpose |
+|---|---|
+| [python/](python/) | Data checks, cleaning, KPIs, EDA, regression and clustering scripts |
+| [charts/](charts/) | Generated plots, metrics and analytical tables |
+| `dataset/` | Source and cleaned data |
+
+## Reproduce the analysis
+
+Use Python 3 and run from the repository root in a virtual environment.
+
+```bash
+git clone https://github.com/sparshhkul/Logistics_Analysis.git
+cd Logistics_Analysis
+python -m venv .venv
+# Activate .venv (Windows: .venv\\Scripts\\activate; macOS/Linux: source .venv/bin/activate)
+pip install pandas numpy matplotlib scikit-learn
+python python/week1_data_check.py
+python python/week1_cleaning.py
+python python/week1_kpi_analysis.py
+python python/week1_eda.py
+python python/week1_relationship_analysis.py
+python python/week1_regression.py
+python python/week1_clustering.py
+```
+
+## Limitations
+
+Records may represent individual order items rather than unique orders. The analysis shows associations, not causal effects. Clustering is exploratory; regression metrics are retrospective and not a guarantee of future accuracy. Do not redistribute raw customer-level data without reviewing its provenance and privacy terms.
+
+## Related work
+
+[Exploratory visual analytics](https://github.com/sparshhkul/Logistic_EDA_-_visualization) · [Predictive logistics](https://github.com/sparshhkul/Logistics_data_Predictive_Optimization)
 
 ---
 
-# 🧹 Data Preparation
+**Sparsh Kulshrestha** · MCA · Applied data & AI
 
-The preprocessing stage included:
-
-- Dataset inspection
-- Data-type validation
-- Missing-value analysis
-- Duplicate checking
-- Handling unusable fields
-- Numeric variable preparation
-- Categorical variable preparation
-- Removal of cancelled records for delivery-performance analysis
-- Preparation of datasets for machine-learning models
-
-The cleaned dataset was then used consistently across the analytical workflow.
-
----
-
-# 🔄 Project Workflow
-
-```text
-Raw Logistics Data
-        │
-        ▼
-Data Inspection
-        │
-        ▼
-Data Cleaning
-        │
-        ▼
-KPI Development
-        │
-        ▼
-Exploratory Data Analysis
-        │
-        ▼
-Relationship Analysis
-        │
-        ▼
-Predictive Modeling
-        │
-        ▼
-Clustering
-        │
-        ▼
-Optimization Strategy
-        │
-        ▼
-Business Recommendations
+[GitHub profile](https://github.com/sparshhkul) · [LinkedIn](https://www.linkedin.com/in/sparsh-kulshrestha-95555124a)
