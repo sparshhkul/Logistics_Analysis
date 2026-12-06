@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Logistics Intelligence — operational analytics"><title>Logistics Intelligence — operational analytics</title>
+<rect x="1" y="1" width="1198" height="318" rx="10" fill="#102A43" stroke="#33516C" stroke-width="2"/>
+<rect x="1" y="1" width="1198" height="8" rx="4" fill="#F59E0B"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="48" y="56" font-size="15" letter-spacing="2.5" font-weight="700" fill="#FBBF24">SUPPLY CHAIN / OPERATIONS</text>
+<text x="46" y="118" font-size="51" font-weight="700" fill="#F8FAFC">Logistics Intelligence</text>
+<text x="48" y="156" font-size="20" fill="#C7D7E4">Transforming shipping records into practical insights.</text>
+<text x="48" y="184" font-size="16" fill="#96B1C6">KPIs  ·  Regression  ·  Segmentation</text>
+</g>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="48" y="220" width="277" height="70" rx="7" fill="#193B56"/><text x="63" y="251" fill="#F8FAFC" font-size="27" font-weight="700">180,519</text><text x="63" y="274" fill="#B4C9D8" font-size="15">Source records</text>
+<rect x="337" y="220" width="290" height="70" rx="7" fill="#193B56"/><text x="353" y="251" fill="#FBBF24" font-size="27" font-weight="700">57.29%</text><text x="353" y="274" fill="#B4C9D8" font-size="15">Late rate · non-cancelled rows</text>
+</g>
+<g transform="translate(673 50)" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+<rect width="479" height="240" rx="10" fill="#173B56" stroke="#365E7A"/>
+<text x="239" y="31" font-size="14" fill="#B4C9D8" letter-spacing="2">SHIPMENT ANALYTICS WORKFLOW</text>
+<path d="M75 111H404" stroke="#7094AF" stroke-width="3" stroke-dasharray="6 7"/>
+<circle cx="75" cy="111" r="5" fill="#FBBF24"><animate attributeName="cx" values="75;240;404;404;75" keyTimes="0;.4;.8;.9;1" dur="5s" repeatCount="indefinite"/></circle>
+<g fill="#102A43" stroke="#FBBF24" stroke-width="2"><circle cx="75" cy="111" r="38"/><circle cx="239" cy="111" r="38"/><circle cx="404" cy="111" r="38"/></g>
+<g stroke="#FBBF24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 99l17-9 18 9v22l-18 9-17-9z M58 99l17 9 18-9 M75 108v22"/><path d="M219 99h27v22h-27z M246 106h9l7 8v7h-16 M225 125a4 4 0 1 0 0-8a4 4 0 1 0 0 8 M253 125a4 4 0 1 0 0-8a4 4 0 1 0 0 8"/><path d="M390 109l10 10 18-20"/></g>
+<g fill="#F1F5F9" font-size="15" font-weight="600"><text x="75" y="173">Order</text><text x="239" y="173">Shipment</text><text x="404" y="173">Delivery</text></g>
+<text x="239" y="220" font-size="13" fill="#B4C9D8">Inspect · compare · identify bottlenecks</text>
+</g></svg>
