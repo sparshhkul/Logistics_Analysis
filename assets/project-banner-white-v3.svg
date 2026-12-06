@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="218" viewBox="0 0 1200 218" role="img" aria-label="Logistics Intelligence">
+<title>Logistics Intelligence</title>
+<rect width="1200" height="218" fill="#FFFFFF"/>
+<rect x="1" y="1" width="1198" height="216" rx="5" fill="none" stroke="#D7DEE7" stroke-width="2"/>
+<rect x="48" y="24" width="44" height="4" rx="2" fill="#0369A1"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="48" y="55" font-size="16" letter-spacing="2.5" font-weight="700" fill="#0369A1">DATA ANALYTICS</text>
+<text x="46" y="121" font-size="49" font-weight="700" fill="#172B4D">Logistics<tspan fill="#0369A1"> Intelligence</tspan></text>
+<text x="48" y="163" font-size="21" font-weight="600" fill="#0F766E">KPI analysis</text>
+<text x="205" y="163" font-size="21" font-weight="600" fill="#1D4ED8">Regression</text>
+<text x="351" y="163" font-size="21" font-weight="600" fill="#7C3AED">Clustering</text>
+<text x="48" y="195" font-size="14" font-weight="600" letter-spacing="1.2" fill="#64748B">SPARSH KULSHRESTHA</text>
+</g>
+</svg>
