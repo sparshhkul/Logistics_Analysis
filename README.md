@@ -1,4 +1,4 @@
-![Logistics Strategic Planning & Data Analytics](assets/project-banner-motion-v5.svg)
+![Logistics Strategic Planning & Data Analytics](assets/logistics-operations-v6.svg)
 
 # Logistics Strategic Planning & Data Analytics
 
